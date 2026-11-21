@@ -34,7 +34,6 @@ public class Main {
             GL.createCapabilities();
 
             backend = new GLBackend();
-            // Fonts.loadAndSet("/fonts/pixelation.ttf");
 
             CTestBox outer = new CTestBox();
             outer.setBounds(50, 50, 300, 200);

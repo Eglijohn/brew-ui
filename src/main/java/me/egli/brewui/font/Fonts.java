@@ -9,7 +9,7 @@ import java.util.Iterator;
 import java.util.Map;
 
 public class Fonts {
-    public static final String DEFAULT = "default";
+    public static String DEFAULT = "default";
 
     private record Key(String name, float size) {}
 
@@ -18,6 +18,10 @@ public class Fonts {
 
     static {
         typefaces.put(DEFAULT, FontMgr.getDefault().matchFamilyStyle("Arial", FontStyle.NORMAL));
+    }
+
+    public static void setDefault(String def) {
+        Fonts.DEFAULT = def;
     }
 
     public static void register(String name, Typeface tf) {
