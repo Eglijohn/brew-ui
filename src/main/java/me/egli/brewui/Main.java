@@ -1,12 +1,13 @@
 package me.egli.brewui;
 
 import io.github.humbleui.skija.*;
+import me.egli.brewui.component.Component;
 import me.egli.brewui.component.components.CTestBox;
 import me.egli.brewui.font.Fonts;
 import me.egli.brewui.skija.Painter;
 import me.egli.brewui.skija.backend.Backend;
 import me.egli.brewui.skija.backend.GLBackend;
-import me.egli.brewui.util.color.Color;
+import me.egli.brewui.theme.Themes;
 import org.lwjgl.glfw.GLFW;
 import org.lwjgl.glfw.GLFWErrorCallback;
 import org.lwjgl.opengl.GL;
@@ -35,9 +36,9 @@ public class Main {
             backend = new GLBackend();
             // Fonts.loadAndSet("/fonts/pixelation.ttf");
 
-            CTestBox outer = new CTestBox(Color.GRAY);
+            CTestBox outer = new CTestBox();
             outer.setBounds(50, 50, 300, 200);
-            CTestBox inner = new CTestBox(Color.RED);
+            CTestBox inner = new CTestBox();
             inner.setBounds(10, 10, 100, 100);
             outer.add(inner);
 
@@ -48,19 +49,30 @@ public class Main {
                 cursor[1] = cy;
                 int[] p = toLogical(win, cx, cy);
                 outer.handleMove(p[0], p[1]);
+                Component.handleDrag(p[0], p[1]);
             });
 
             GLFW.glfwSetMouseButtonCallback(window, (win, button, action, mods) -> {
-                if (action != GLFW.GLFW_PRESS) return;
                 int[] p = toLogical(win, cursor[0], cursor[1]);
-                outer.handleClick(p[0], p[1], button);
+                if (action == GLFW.GLFW_PRESS) {
+                    Component.clearFocus();
+                    outer.handleClick(p[0], p[1], button);
+                }
+                if (action == GLFW.GLFW_PRESS) outer.handleClick(p[0], p[1], button);
+                else if (action == GLFW.GLFW_RELEASE) Component.handleRelease(p[0], p[1]);
+            });
+
+            GLFW.glfwSetScrollCallback(window, (win, dx, dy) -> {
+                int[] p = toLogical(win, cursor[0], cursor[1]);
+                outer.handleScroll(p[0], p[1], dx, dy);
             });
 
             GLFW.glfwSetKeyCallback(window, (win, key, scancode, action, mods) -> {
-                if (action != GLFW.GLFW_PRESS) return;
-                if (key == GLFW.GLFW_KEY_F3) Debug.bounds = !Debug.bounds;
-                if (key == GLFW.GLFW_KEY_F4) Debug.pointer = !Debug.pointer;
-                if (key == GLFW.GLFW_KEY_F5) Debug.stats = !Debug.stats;
+                Component.handleKey(key, action, mods);
+            });
+
+            GLFW.glfwSetCharCallback(window, (win, cp) -> {
+                Component.handleChar(cp);
             });
 
             double last = GLFW.glfwGetTime();
@@ -79,7 +91,7 @@ public class Main {
 
                 backend.beginFrame(w[0], h[0], sx[0]);
                 Canvas canvas = backend.getCanvas();
-                canvas.clear(0xFFFFFFFF);
+                canvas.clear(Themes.get().background().getColor().getPacked());
 
                 double now = GLFW.glfwGetTime();
                 float dt = (float) (now - last);
@@ -90,14 +102,8 @@ public class Main {
                 Painter painter = new Painter(canvas);
                 outer.render(painter);
                 painter.flushDeferred();
-                if (Debug.pointer) {
-                    int[] c = toLogical(window, cursor[0], cursor[1]);
-                    Debug.drawPointer(painter, c[0], c[1]);
-                }
 
-                if (Debug.stats) Debug.drawStats(painter, (int) (w[0] / sx[0]), (int) (h[0] / sx[0]), sx[0]);
                 backend.endFrame();
-                Debug.record(dt, (System.nanoTime() - t0) / 1e9f);
                 GLFW.glfwSwapBuffers(window);
                 GLFW.glfwPollEvents();
             }

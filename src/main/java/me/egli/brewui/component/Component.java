@@ -1,6 +1,5 @@
 package me.egli.brewui.component;
 
-import me.egli.brewui.Debug;
 import me.egli.brewui.skija.Painter;
 
 import java.util.ArrayList;
@@ -14,6 +13,14 @@ public abstract class Component {
     private final List<Component> children = new ArrayList<>();
 
     private boolean hovered;
+
+    private static Component captured;
+    private static int capturedButton;
+    private static Component focused;
+
+    public Component(int x, int y, int w, int h) {
+        this.setBounds(x, y, w, h);
+    }
 
     protected abstract void draw(Painter p);
 
@@ -33,7 +40,6 @@ public abstract class Component {
         p.translate(x, y);
         draw(p);
         for (Component child : children) child.render(p);
-        if (Debug.bounds) p.outline(0, 0, width, height, 2f, Debug.BOUNDS_COLOR);
         p.restore();
     }
 
@@ -42,14 +48,31 @@ public abstract class Component {
     }
 
     public boolean handleClick(int mx, int my, int button) {
-        if (!visible || !contains(mx, my)) return false;
+        if (!visible) return false;
         int lx = mx - x;
         int ly = my - y;
         for (int i = children.size() - 1; i >= 0; i--) {
-            Component child = children.get(i);
-            if (child.contains(lx, ly) && child.handleClick(lx, ly, button)) return true;
+            if (children.get(i).handleClick(lx, ly, button)) return true;
         }
-        return onClick(lx, ly, button);
+        if (!contains(mx, my)) return false;
+        boolean handled = onClick(lx, ly, button);
+        if (handled) {
+            captured = this;
+            capturedButton = button;
+        }
+        return handled;
+    }
+
+    public static void handleRelease(int mx, int my) {
+        if (captured == null) return;
+        Component c = captured;
+        captured = null;
+        c.onRelease(mx - c.absX(), my - c.absY(), capturedButton);
+    }
+
+    public static void handleDrag(int mx, int my) {
+        if (captured == null) return;
+        captured.onDrag(mx - captured.absX(), my - captured.absY(), capturedButton);
     }
 
     public boolean handleMove(int mx, int my) {
@@ -59,11 +82,30 @@ public abstract class Component {
         int ly = my - y;
         for (int i = children.size() - 1; i >= 0; i--) {
             Component child = children.get(i);
-            if (inside && !childHit) childHit = child.handleMove(lx, ly);
+            if (visible && !childHit) childHit = child.handleMove(lx, ly);
             else child.clearHover();
         }
         hovered = inside && !childHit;
-        return inside;
+        return inside || childHit;
+    }
+
+    public boolean handleScroll(int mx, int my, double dx, double dy) {
+        if (!visible) return false;
+        int lx = mx - x;
+        int ly = my - y;
+        for (int i = children.size() - 1; i >= 0; i--) {
+            if (children.get(i).handleScroll(lx, ly, dx, dy)) return true;
+        }
+        if (!contains(mx, my)) return false;
+        return onScroll(lx, ly, dx, dy);
+    }
+
+    public static boolean handleKey(int key, int action, int mods) {
+        return focused != null && focused.onKey(key, action, mods);
+    }
+
+    public static boolean handleChar(int codepoint) {
+        return focused != null && focused.onChar(codepoint);
     }
 
     private void clearHover() {
@@ -74,13 +116,27 @@ public abstract class Component {
     public void setBounds(int x, int y, int w, int h) { this.x = x; this.y = y; this.width = w; this.height = h; }
     public void setVisible(boolean visible) { this.visible = visible; }
     public void setParent(Component parent) { this.parent = parent; }
+    public void setX(int x) { this.x = x; }
+    public void setY(int y) { this.y = y; }
+    public void setWidth(int width) { this.width = width; }
+    public void setHeight(int height) { this.height = height; }
+    public static void clearFocus() { focused = null; }
 
     public int getX() { return x; }
     public int getY() { return y; }
+    private int absX() { return x + (parent != null ? parent.absX() : 0); }
+    private int absY() { return y + (parent != null ? parent.absY() : 0); }
     public int getWidth() { return width; }
     public int getHeight() { return height; }
     public boolean isHovered() { return hovered; }
+    public boolean isFocused() { return focused == this; }
+    public void focus() { focused = this; }
 
     public boolean contains(int mx, int my) { return mx >= x && mx < x + width && my >= y && my < y + height; }
     protected boolean onClick(int mx, int my, int button) { return false; }
+    protected void onRelease(int mx, int my, int button) {}
+    protected void onDrag(int mx, int my, int button) {}
+    protected boolean onScroll(int mx, int my, double dx, double dy) { return false; }
+    protected boolean onKey(int key, int action, int mods) { return false; }
+    protected boolean onChar(int codepoint) { return false; }
 }
