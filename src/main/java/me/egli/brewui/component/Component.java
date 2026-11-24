@@ -136,6 +136,7 @@ public abstract class Component {
     public int getWidth() { return width; }
     public int getHeight() { return height; }
     public List<Component> getChildren() { return children; }
+    public Component getParent() { return parent; }
     public boolean isVisible() { return visible; }
     public boolean isHovered() { return hovered; }
     public boolean isFocused() { return focused == this; }
