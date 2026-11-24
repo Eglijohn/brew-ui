@@ -66,4 +66,9 @@ public class CTestBox extends Component {
         if (key == GLFW.GLFW_KEY_BACKSPACE && (action == 1 || action == 2) && !text.isEmpty()) text = text.substring(0, text.length() - 1);
         return true;
     }
+
+    @Override
+    public boolean capturesText() {
+        return true;
+    }
 }

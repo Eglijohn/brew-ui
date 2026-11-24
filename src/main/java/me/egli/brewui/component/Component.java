@@ -4,6 +4,7 @@ import me.egli.brewui.skija.Painter;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 
 public abstract class Component {
     private int x, y, width, height;
@@ -17,6 +18,7 @@ public abstract class Component {
     private static Component captured;
     private static int capturedButton;
     private static Component focused;
+    private static Consumer<Component> focusListener;
 
     public Component(int x, int y, int w, int h) {
         this.setBounds(x, y, w, h);
@@ -120,7 +122,12 @@ public abstract class Component {
     public void setY(int y) { this.y = y; }
     public void setWidth(int width) { this.width = width; }
     public void setHeight(int height) { this.height = height; }
-    public static void clearFocus() { focused = null; }
+    public static void setFocusListener(Consumer<Component> listener) { focusListener = listener; }
+    public static void clearFocus() { setFocused(null); }
+    private static void setFocused(Component c) {
+        focused = c;
+        if (focusListener != null) focusListener.accept(c);
+    }
 
     public int getX() { return x; }
     public int getY() { return y; }
@@ -128,9 +135,13 @@ public abstract class Component {
     private int absY() { return y + (parent != null ? parent.absY() : 0); }
     public int getWidth() { return width; }
     public int getHeight() { return height; }
+    public List<Component> getChildren() { return children; }
+    public boolean isVisible() { return visible; }
     public boolean isHovered() { return hovered; }
     public boolean isFocused() { return focused == this; }
-    public void focus() { focused = this; }
+    public boolean isCaptured() { return captured == this; }
+    public boolean capturesText() { return false; }
+    public void focus() { setFocused(this); }
 
     public boolean contains(int mx, int my) { return mx >= x && mx < x + width && my >= y && my < y + height; }
     protected boolean onClick(int mx, int my, int button) { return false; }

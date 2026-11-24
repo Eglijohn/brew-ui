@@ -111,6 +111,79 @@ public class Painter {
         }
     }
 
+    private void gradient(int x1, int y1, int x2, int y2, boolean vertical, int c1, int c2, RRect shape) {
+        try (Paint p = new Paint();
+             Shader s = vertical
+                     ? Shader.makeLinearGradient(x1, y1, x1, y2, new int[]{c1, c2})
+                     : Shader.makeLinearGradient(x1, y1, x2, y1, new int[]{c1, c2})) {
+            p.setShader(s);
+            p.setAntiAlias(true);
+            canvas.drawRRect(shape, p);
+        }
+    }
+
+    private float clampRad(float rad, int x1, int y1, int x2, int y2) {
+        return Math.clamp(rad, 0f, Math.min((x2 - x1) * 0.5f, (y2 - y1) * 0.5f));
+    }
+
+    public void fillGradientV(int x1, int y1, int x2, int y2, int top, int bottom, float[] radii) {
+        if (x2 <= x1 || y2 <= y1) return;
+        gradient(x1, y1, x2, y2, true, top, bottom, RRect.makeComplexXYWH(x1, y1, x2 - x1, y2 - y1, radii));
+    }
+
+    public void fillGradientV(int x1, int y1, int x2, int y2, Color top, Color bottom) {
+        if (x2 <= x1 || y2 <= y1) return;
+        gradient(x1, y1, x2, y2, true, top.getPacked(), bottom.getPacked(), RRect.makeXYWH(x1, y1, x2 - x1, y2 - y1, 0));
+    }
+
+    public void fillGradientV(int x1, int y1, int x2, int y2, Color top, Color bottom, float rad) {
+        if (x2 <= x1 || y2 <= y1) return;
+        gradient(x1, y1, x2, y2, true, top.getPacked(), bottom.getPacked(), RRect.makeXYWH(x1, y1, x2 - x1, y2 - y1, clampRad(rad, x1, y1, x2, y2)));
+    }
+
+    public void fillGradientV(int x1, int y1, int x2, int y2, Color top, Color bottom, float[] radii) {
+        fillGradientV(x1, y1, x2, y2, top.getPacked(), bottom.getPacked(), radii);
+    }
+
+    public void fillGradientV(int x1, int y1, int x2, int y2, Color top, Color bottom, float rad, float outlineWidth, Color outlineColor) {
+        fillGradientV(x1, y1, x2, y2, top, bottom, rad);
+        outlineRounded(x1, y1, x2, y2, outlineWidth, rad, outlineColor);
+    }
+
+    public void fillGradientV(int x1, int y1, int x2, int y2, Color top, Color bottom, float[] radii, float outlineWidth, Color outlineColor) {
+        fillGradientV(x1, y1, x2, y2, top, bottom, radii);
+        outlineRoundedCorners(x1, y1, x2, y2, outlineWidth, radii, outlineColor);
+    }
+
+    public void fillGradientH(int x1, int y1, int x2, int y2, int left, int right, float[] radii) {
+        if (x2 <= x1 || y2 <= y1) return;
+        gradient(x1, y1, x2, y2, false, left, right, RRect.makeComplexXYWH(x1, y1, x2 - x1, y2 - y1, radii));
+    }
+
+    public void fillGradientH(int x1, int y1, int x2, int y2, Color left, Color right) {
+        if (x2 <= x1 || y2 <= y1) return;
+        gradient(x1, y1, x2, y2, false, left.getPacked(), right.getPacked(), RRect.makeXYWH(x1, y1, x2 - x1, y2 - y1, 0));
+    }
+
+    public void fillGradientH(int x1, int y1, int x2, int y2, Color left, Color right, float rad) {
+        if (x2 <= x1 || y2 <= y1) return;
+        gradient(x1, y1, x2, y2, false, left.getPacked(), right.getPacked(), RRect.makeXYWH(x1, y1, x2 - x1, y2 - y1, clampRad(rad, x1, y1, x2, y2)));
+    }
+
+    public void fillGradientH(int x1, int y1, int x2, int y2, Color left, Color right, float[] radii) {
+        fillGradientH(x1, y1, x2, y2, left.getPacked(), right.getPacked(), radii);
+    }
+
+    public void fillGradientH(int x1, int y1, int x2, int y2, Color left, Color right, float rad, float outlineWidth, Color outlineColor) {
+        fillGradientH(x1, y1, x2, y2, left, right, rad);
+        outlineRounded(x1, y1, x2, y2, outlineWidth, rad, outlineColor);
+    }
+
+    public void fillGradientH(int x1, int y1, int x2, int y2, Color left, Color right, float[] radii, float outlineWidth, Color outlineColor) {
+        fillGradientH(x1, y1, x2, y2, left, right, radii);
+        outlineRoundedCorners(x1, y1, x2, y2, outlineWidth, radii, outlineColor);
+    }
+
     public void drawString(String text, float x, float y, float size, Color color) {
         drawString(Fonts.DEFAULT, text, x, y, size, color);
     }
