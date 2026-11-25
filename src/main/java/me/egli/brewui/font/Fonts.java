@@ -4,6 +4,8 @@ import io.github.humbleui.skija.*;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
@@ -33,9 +35,28 @@ public class Fonts {
     }
 
     public static void load(String name, String resource) {
-        try (InputStream in = Fonts.class.getResourceAsStream(resource)) {
-            if (in == null) throw new IllegalArgumentException("Font not found: " + resource);
-            register(name, FontMgr.getDefault().makeFromData(Data.makeFromBytes(in.readAllBytes())));
+        try {
+            byte[] data;
+
+            if (resource.startsWith("/") || resource.startsWith("\\") || resource.contains(":\\")) {
+                Path path = java.nio.file.Path.of(resource);
+
+                if (!Files.exists(path)) {
+                    throw new IllegalArgumentException("Font not found: " + resource);
+                }
+
+                data = Files.readAllBytes(path);
+            } else {
+                try (InputStream in = Fonts.class.getResourceAsStream(resource)) {
+                    if (in == null) {
+                        throw new IllegalArgumentException("Font not found: " + resource);
+                    }
+
+                    data = in.readAllBytes();
+                }
+            }
+
+            register(name, FontMgr.getDefault().makeFromData(Data.makeFromBytes(data)));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
