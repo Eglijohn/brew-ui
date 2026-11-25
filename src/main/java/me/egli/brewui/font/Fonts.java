@@ -37,10 +37,9 @@ public class Fonts {
     public static void load(String name, String resource) {
         try {
             byte[] data;
+            Path path = Path.of(resource);
 
-            if (resource.startsWith("/") || resource.startsWith("\\") || resource.contains(":\\")) {
-                Path path = java.nio.file.Path.of(resource);
-
+            if (path.isAbsolute()) {
                 if (!Files.exists(path)) {
                     throw new IllegalArgumentException("Font not found: " + resource);
                 }
