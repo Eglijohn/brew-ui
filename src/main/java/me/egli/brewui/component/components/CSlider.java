@@ -23,6 +23,10 @@ public class CSlider extends Component {
 
     public float getValue() { return value; }
 
+    public void setValue(float value) {
+        this.value = Math.clamp(value, min, max);
+    }
+
     private void setFromX(int mx) {
         float f = Math.clamp((mx) / (float) (getWidth()), 0f, 1f);
         float v = min + f * (max - min);
@@ -54,6 +58,7 @@ public class CSlider extends Component {
 
     @Override
     protected boolean onClick(int mx, int my, int button) {
+        if (button != 0) return false;
         setFromX(mx);
         return true;
     }
