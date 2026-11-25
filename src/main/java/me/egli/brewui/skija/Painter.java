@@ -208,6 +208,17 @@ public class Painter {
         }
     }
 
+    public void drawXCenteredString(String font, String text, float x, float y, float size, Color color) {
+        Font f = Fonts.get(font, size);
+        FontMetrics m = f.getMetrics();
+        try (Paint p = new Paint()) {
+            p.setColor(color.getPacked());
+            p.setAntiAlias(true);
+            float h = m.getDescent() - m.getAscent();
+            canvas.drawString(text, x - f.measureTextWidth(text) / 2f, y - m.getAscent(), f, p);
+        }
+    }
+
     public float textWidth(String text, float size) {
         return textWidth(Fonts.DEFAULT, text, size);
     }
