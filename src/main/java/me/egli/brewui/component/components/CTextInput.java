@@ -92,9 +92,9 @@ public class CTextInput extends Component {
         Color o = t.hoverOverlay();
         int w = getWidth();
         int h = getHeight();
-        p.fillRounded(0, 0, w, h, t.radius(), t.surface());
-        p.fillRounded(0, 0, w, h, t.radius(), new Color(o.r, o.g, o.b, (int) (o.a * hoverAnim)));
-        p.outlineRounded(0, 0, w, h, t.outlineWidth(), t.radius(), isFocused() ? t.accent().getColor() : t.outline());
+        p.fillRounded(0, 0, w, h, t.smallRadius(), t.surface());
+        p.fillRounded(0, 0, w, h, t.smallRadius(), new Color(o.r, o.g, o.b, (int) (o.a * hoverAnim)));
+        p.outlineRounded(0, 0, w, h, t.outlineWidth(), t.smallRadius(), isFocused() ? t.accent().getColor() : t.outline());
 
         float ts = t.textSize();
         float th = p.textHeight(t.font(), ts);

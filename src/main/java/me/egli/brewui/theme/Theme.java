@@ -17,6 +17,9 @@ public interface Theme {
     Color outline();
 
     float radius();
+    default float smallRadius() {
+        return Math.max(radius() - 4, 0);
+    };
     float outlineWidth();
     float textSize();
     float titleTextSize();

@@ -161,6 +161,19 @@ public class Color {
         );
     }
 
+    public double luminance() {
+        return 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
+    }
+
+    private static double linear(int c) {
+        double s = c / 255.0;
+        return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    }
+
+    public Color contrast() {
+        return luminance() > 0.179 ? Color.BLACK : Color.WHITE;
+    }
+
     @Override
     public String toString() {
         return r + " " + g + " " + b + " " + a;
