@@ -31,10 +31,10 @@ public class CButton extends Component {
     protected void draw(Painter p) {
         Theme t = Themes.get();
         Color o = t.hoverOverlay();
-        p.fillRounded(0, 0, getWidth(), getHeight(), t.radius(), t.surface());
-        p.fillRounded(0, 0, getWidth(), getHeight(), t.radius(), new Color(o.r, o.g, o.b, (int) (o.a * hoverAnim)));
-        p.fillRounded(0, 0, getWidth(), getHeight(), t.radius(), new Color(0, 0, 0, (int) (60 * pressAnim)));
-        p.outlineRounded(0, 0, getWidth(), getHeight(), t.outlineWidth(), t.radius(), t.outline());
+        p.fillRounded(0, 0, getWidth(), getHeight(), t.smallRadius(), t.surface());
+        p.fillRounded(0, 0, getWidth(), getHeight(), t.smallRadius(), new Color(o.r, o.g, o.b, (int) (o.a * hoverAnim)));
+        p.fillRounded(0, 0, getWidth(), getHeight(), t.smallRadius(), new Color(0, 0, 0, (int) (60 * pressAnim)));
+        p.outlineRounded(0, 0, getWidth(), getHeight(), t.outlineWidth(), t.smallRadius(), t.outline());
         p.drawCenteredString(t.font(), label, getWidth() / 2f, getHeight() / 2f, t.textSize(), t.text());
     }
 
