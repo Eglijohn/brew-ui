@@ -22,6 +22,7 @@ public abstract class Component {
 
     private static Component popup;
     private static Runnable popupClose;
+    private static Component popupAnchor;
 
     public Component(int x, int y, int w, int h) {
         this.setBounds(x, y, w, h);
@@ -114,10 +115,15 @@ public abstract class Component {
     }
 
     public static void openPopup(Component c, Runnable onClose) {
+        openPopup(c, onClose, null);
+    }
+
+    public static void openPopup(Component c, Runnable onClose, Component anchor) {
         closePopup();
         c.parent = null;
         popup = c;
         popupClose = onClose;
+        popupAnchor = anchor;
     }
 
     public static void closePopup() {
@@ -126,6 +132,7 @@ public abstract class Component {
         Runnable close = popupClose;
         popup = null;
         popupClose = null;
+        popupAnchor = null;
         if (focused != null && focused.isInside(old)) clearFocus();
         if (captured != null && captured.isInside(old)) captured = null;
         if (close != null) close.run();
@@ -154,8 +161,12 @@ public abstract class Component {
 
     public static boolean dispatchClick(Component root, int mx, int my, int button) {
         if (popup == null) return root.handleClick(mx, my, button);
-        if (!popup.handleClick(mx, my, button) && !popup.contains(mx, my)) closePopup();
-        return true;
+        if (popup.handleClick(mx, my, button) || popup.contains(mx, my)) return true;
+        Component anchor = popupAnchor;
+        closePopup();
+        boolean handled = root.handleClick(mx, my, button);
+        if (anchor != null && popup != null && popupAnchor == anchor) closePopup();
+        return handled;
     }
 
     public static boolean dispatchScroll(Component root, int mx, int my, double dx, double dy) {
