@@ -9,6 +9,9 @@ import me.egli.brewui.util.Clipboard;
 import me.egli.brewui.util.color.Color;
 import org.lwjgl.glfw.GLFW;
 
+import java.util.function.Consumer;
+import java.util.function.Predicate;
+
 public class CTextInput extends Component {
     private static final int PAD = 6;
 
@@ -18,8 +21,17 @@ public class CTextInput extends Component {
     private float blink;
     private float hoverAnim;
 
-    public CTextInput(int x, int y, int w, int h) {
+    private final Consumer<KeyEvent> onKey;
+    private final Predicate<Integer> isAllowed;
+
+    public CTextInput(int x, int y, int w, int h, Consumer<KeyEvent> onKey, Predicate<Integer> isAllowed) {
         super(x, y, w, h);
+        this.onKey = onKey;
+        this.isAllowed = isAllowed;
+    }
+
+    public CTextInput(int x, int y, int w, int h) {
+        this(x, y, w, h, _ -> {}, _ -> true);
     }
 
     public String getText() { return text; }
@@ -144,6 +156,7 @@ public class CTextInput extends Component {
     @Override
     protected boolean onChar(int codepoint) {
         if (codepoint < 32 || codepoint == 127) return true;
+        if (!isAllowed.test(codepoint)) return true;
         insert(Character.toString(codepoint));
         blink = 0;
         return true;
@@ -152,6 +165,7 @@ public class CTextInput extends Component {
     @Override
     protected boolean onKey(int key, int action, int mods) {
         if (action != GLFW.GLFW_PRESS && action != GLFW.GLFW_REPEAT) return true;
+        onKey.accept(new KeyEvent(key, action, mods, getText()));
         boolean ctrl = (mods & (GLFW.GLFW_MOD_CONTROL | GLFW.GLFW_MOD_SUPER)) != 0;
         boolean shift = (mods & GLFW.GLFW_MOD_SHIFT) != 0;
 
@@ -216,4 +230,6 @@ public class CTextInput extends Component {
     public boolean capturesText() {
         return true;
     }
+
+    public record KeyEvent(int key, int action, int mods, String currentText) {}
 }
