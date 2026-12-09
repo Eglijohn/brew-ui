@@ -178,4 +178,10 @@ public class Color {
     public String toString() {
         return r + " " + g + " " + b + " " + a;
     }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj instanceof Color c) return c.a == this.a && c.r == this.r && c.g == this.g && c.b == this.b;
+        return false;
+    }
 }
