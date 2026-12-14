@@ -18,7 +18,7 @@ repositories {
 }
 
 dependencies {
-    implementation "com.github.Eglijohn:brew-ui:v0.1.0"
+    implementation "com.github.Eglijohn:brew-ui:v0.1.1"
 }
 ```
 

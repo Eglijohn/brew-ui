@@ -17,8 +17,15 @@ public final class Keys {
     public static final int MOUSE_LEFT   = 0;
     public static final int MOUSE_RIGHT  = 1;
     public static final int MOUSE_MIDDLE = 2;
+    public static final int MOUSE_BUTTON_4 = 3;
+    public static final int MOUSE_BUTTON_5 = 4;
+    public static final int MOUSE_BUTTON_6 = 5;
+    public static final int MOUSE_BUTTON_7 = 6;
+    public static final int MOUSE_BUTTON_8 = 7;
 
-    public static final int KEY_SPACE         = 32;
+    public static final int KEY_UNKNOWN = -1;
+
+    public static final int KEY_SPACE        = 32;
     public static final int KEY_APOSTROPHE    = 39;
     public static final int KEY_COMMA         = 44;
     public static final int KEY_MINUS         = 45;
@@ -70,6 +77,8 @@ public final class Keys {
     public static final int KEY_BACKSLASH     = 92;
     public static final int KEY_RIGHT_BRACKET = 93;
     public static final int KEY_GRAVE_ACCENT  = 96;
+    public static final int KEY_WORLD_1       = 161;
+    public static final int KEY_WORLD_2       = 162;
 
     public static final int KEY_ESCAPE        = 256;
     public static final int KEY_ENTER         = 257;
@@ -104,6 +113,19 @@ public final class Keys {
     public static final int KEY_F10 = 299;
     public static final int KEY_F11 = 300;
     public static final int KEY_F12 = 301;
+    public static final int KEY_F13 = 302;
+    public static final int KEY_F14 = 303;
+    public static final int KEY_F15 = 304;
+    public static final int KEY_F16 = 305;
+    public static final int KEY_F17 = 306;
+    public static final int KEY_F18 = 307;
+    public static final int KEY_F19 = 308;
+    public static final int KEY_F20 = 309;
+    public static final int KEY_F21 = 310;
+    public static final int KEY_F22 = 311;
+    public static final int KEY_F23 = 312;
+    public static final int KEY_F24 = 313;
+    public static final int KEY_F25 = 314;
 
     public static final int KEY_KP_0        = 320;
     public static final int KEY_KP_1        = 321;
@@ -132,4 +154,6 @@ public final class Keys {
     public static final int KEY_RIGHT_ALT     = 346;
     public static final int KEY_RIGHT_SUPER   = 347;
     public static final int KEY_MENU          = 348;
+
+    public static final int KEY_LAST = KEY_MENU;
 }
