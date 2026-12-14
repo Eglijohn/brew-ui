@@ -1,5 +1,5 @@
 plugins {
-    id 'java'
+    id 'java-library'
     id 'maven-publish'
 }
 
@@ -7,25 +7,27 @@ group = 'me.egli.brewui'
 version = '0.1.0'
 
 project.ext.skijaVersion = "0.143.18"
-project.ext.lwjglVersion = "3.4.3"
-project.ext.lwjglNatives = "natives-windows"
+
+java {
+    withSourcesJar()
+    withJavadocJar()
+}
 
 repositories {
     mavenCentral()
 }
 
 dependencies {
-    implementation platform("org.lwjgl:lwjgl-bom:$lwjglVersion")
-
-    implementation "org.lwjgl:lwjgl"
-    implementation "org.lwjgl:lwjgl-glfw"
-    implementation "org.lwjgl:lwjgl-opengl"
-    implementation "org.lwjgl:lwjgl::$lwjglNatives"
-    implementation "org.lwjgl:lwjgl-glfw::$lwjglNatives"
-    implementation "org.lwjgl:lwjgl-opengl::$lwjglNatives"
-
+    // only needed to compile
     compileOnly "io.github.humbleui:skija-windows-x64:$skijaVersion"
-    runtimeOnly "io.github.humbleui:skija-windows-x64:$skijaVersion"
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 22
+}
+
+tasks.withType(Javadoc).configureEach {
+    options.addStringOption('Xdoclint:none', '-quiet')
 }
 
 publishing {

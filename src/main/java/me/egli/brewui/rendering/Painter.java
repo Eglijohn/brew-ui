@@ -1,11 +1,11 @@
-package me.egli.brewui.skija;
+package me.egli.brewui.rendering;
 
 import io.github.humbleui.skija.*;
 import io.github.humbleui.types.RRect;
 import io.github.humbleui.types.Rect;
 import me.egli.brewui.font.Fonts;
-import me.egli.brewui.skija.material.Material;
-import me.egli.brewui.skija.material.materials.SolidMaterial;
+import me.egli.brewui.rendering.material.Material;
+import me.egli.brewui.rendering.material.materials.SolidMaterial;
 import me.egli.brewui.util.color.Color;
 
 import java.util.ArrayList;

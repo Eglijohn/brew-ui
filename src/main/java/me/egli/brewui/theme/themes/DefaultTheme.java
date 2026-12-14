@@ -1,10 +1,10 @@
 package me.egli.brewui.theme.themes;
 
-import me.egli.brewui.skija.material.LayeredMaterial;
-import me.egli.brewui.skija.material.Material;
-import me.egli.brewui.skija.material.materials.GlassMaterial;
-import me.egli.brewui.skija.material.materials.ShadowMaterial;
-import me.egli.brewui.skija.material.materials.SolidMaterial;
+import me.egli.brewui.rendering.material.LayeredMaterial;
+import me.egli.brewui.rendering.material.Material;
+import me.egli.brewui.rendering.material.materials.GlassMaterial;
+import me.egli.brewui.rendering.material.materials.ShadowMaterial;
+import me.egli.brewui.rendering.material.materials.SolidMaterial;
 import me.egli.brewui.theme.Theme;
 import me.egli.brewui.util.color.Color;
 

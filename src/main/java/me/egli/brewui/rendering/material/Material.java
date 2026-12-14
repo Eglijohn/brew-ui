@@ -1,4 +1,4 @@
-package me.egli.brewui.skija.material;
+package me.egli.brewui.rendering.material;
 
 import io.github.humbleui.skija.Canvas;
 import io.github.humbleui.types.RRect;

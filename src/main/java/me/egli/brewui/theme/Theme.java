@@ -1,7 +1,7 @@
 package me.egli.brewui.theme;
 
 import me.egli.brewui.font.Fonts;
-import me.egli.brewui.skija.material.Material;
+import me.egli.brewui.rendering.material.Material;
 import me.egli.brewui.util.color.Color;
 
 public interface Theme {

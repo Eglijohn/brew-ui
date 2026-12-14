@@ -14,6 +14,7 @@ public class Themes {
     }
 
     public static Theme get() { return current; }
+
     public static List<Theme> all() { return themes; }
 
     public static void add(Theme theme) { themes.add(theme); }

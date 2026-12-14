@@ -1,9 +1,9 @@
-package me.egli.brewui.skija.material.materials;
+package me.egli.brewui.rendering.material.materials;
 
 import io.github.humbleui.skija.Canvas;
 import io.github.humbleui.skija.Paint;
 import io.github.humbleui.types.RRect;
-import me.egli.brewui.skija.material.Material;
+import me.egli.brewui.rendering.material.Material;
 import me.egli.brewui.util.color.Color;
 
 public record SolidMaterial(Color color) implements Material {

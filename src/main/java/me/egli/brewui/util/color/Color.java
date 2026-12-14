@@ -1,6 +1,5 @@
 package me.egli.brewui.util.color;
 
-// We love the Meteor Color class <3
 @SuppressWarnings("unused")
 public class Color {
     public static final Color WHITE = new Color(java.awt.Color.WHITE);

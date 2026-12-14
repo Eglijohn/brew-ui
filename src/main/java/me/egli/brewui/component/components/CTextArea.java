@@ -4,12 +4,12 @@ import io.github.humbleui.skija.Font;
 import io.github.humbleui.skija.FontMetrics;
 import me.egli.brewui.component.Component;
 import me.egli.brewui.font.Fonts;
-import me.egli.brewui.skija.Painter;
+import me.egli.brewui.rendering.Painter;
 import me.egli.brewui.theme.Theme;
 import me.egli.brewui.theme.Themes;
 import me.egli.brewui.util.Clipboard;
 import me.egli.brewui.util.color.Color;
-import org.lwjgl.glfw.GLFW;
+import me.egli.brewui.input.Keys;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -310,16 +310,16 @@ public class CTextArea extends Component {
 
     @Override
     protected boolean onKey(int key, int action, int mods) {
-        if (action != GLFW.GLFW_PRESS && action != GLFW.GLFW_REPEAT) return true;
-        boolean ctrl = (mods & (GLFW.GLFW_MOD_CONTROL | GLFW.GLFW_MOD_SUPER)) != 0;
-        boolean shift = (mods & GLFW.GLFW_MOD_SHIFT) != 0;
+        if (action != Keys.PRESS && action != Keys.REPEAT) return true;
+        boolean ctrl = (mods & (Keys.MOD_CONTROL | Keys.MOD_SUPER)) != 0;
+        boolean shift = (mods & Keys.MOD_SHIFT) != 0;
 
         switch (key) {
-            case GLFW.GLFW_KEY_ENTER, GLFW.GLFW_KEY_KP_ENTER -> {
+            case Keys.KEY_ENTER, Keys.KEY_KP_ENTER -> {
                 insert("\n");
                 changed();
             }
-            case GLFW.GLFW_KEY_BACKSPACE -> {
+            case Keys.KEY_BACKSPACE -> {
                 if (hasSelection()) deleteSelection();
                 else if (ctrl) {
                     int s = prevWord(cursor);
@@ -331,49 +331,49 @@ public class CTextArea extends Component {
                 }
                 changed();
             }
-            case GLFW.GLFW_KEY_DELETE -> {
+            case Keys.KEY_DELETE -> {
                 if (hasSelection()) deleteSelection();
                 else if (ctrl) text = text.substring(0, cursor) + text.substring(nextWord(cursor));
                 else if (cursor < text.length()) text = text.substring(0, cursor) + text.substring(cursor + 1);
                 changed();
             }
-            case GLFW.GLFW_KEY_LEFT -> {
+            case Keys.KEY_LEFT -> {
                 if (hasSelection() && !shift) moveCursor(selStart(), false);
                 else moveCursor(ctrl ? prevWord(cursor) : cursor - 1, shift);
                 preferredX = -1;
             }
-            case GLFW.GLFW_KEY_RIGHT -> {
+            case Keys.KEY_RIGHT -> {
                 if (hasSelection() && !shift) moveCursor(selEnd(), false);
                 else moveCursor(ctrl ? nextWord(cursor) : cursor + 1, shift);
                 preferredX = -1;
             }
-            case GLFW.GLFW_KEY_UP -> moveVertical(-1, shift);
-            case GLFW.GLFW_KEY_DOWN -> moveVertical(1, shift);
-            case GLFW.GLFW_KEY_HOME -> {
+            case Keys.KEY_UP -> moveVertical(-1, shift);
+            case Keys.KEY_DOWN -> moveVertical(1, shift);
+            case Keys.KEY_HOME -> {
                 moveCursor(ctrl ? 0 : lines().get(lineOf(cursor)).start, shift);
                 preferredX = -1;
             }
-            case GLFW.GLFW_KEY_END -> {
+            case Keys.KEY_END -> {
                 moveCursor(ctrl ? text.length() : lines().get(lineOf(cursor)).end, shift);
                 preferredX = -1;
             }
-            case GLFW.GLFW_KEY_A -> {
+            case Keys.KEY_A -> {
                 if (ctrl) {
                     anchor = 0;
                     cursor = text.length();
                 }
             }
-            case GLFW.GLFW_KEY_C -> {
+            case Keys.KEY_C -> {
                 if (ctrl && hasSelection()) Clipboard.put(text.substring(selStart(), selEnd()));
             }
-            case GLFW.GLFW_KEY_X -> {
+            case Keys.KEY_X -> {
                 if (ctrl && hasSelection()) {
                     Clipboard.put(text.substring(selStart(), selEnd()));
                     deleteSelection();
                     changed();
                 }
             }
-            case GLFW.GLFW_KEY_V -> {
+            case Keys.KEY_V -> {
                 if (ctrl) {
                     String clip = Clipboard.get();
                     if (clip != null) {

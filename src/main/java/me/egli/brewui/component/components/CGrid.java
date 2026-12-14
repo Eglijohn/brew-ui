@@ -1,7 +1,7 @@
 package me.egli.brewui.component.components;
 
 import me.egli.brewui.component.Component;
-import me.egli.brewui.skija.Painter;
+import me.egli.brewui.rendering.Painter;
 
 public class CGrid extends Component {
     private final int columns, cellW, cellH, gap, pad;

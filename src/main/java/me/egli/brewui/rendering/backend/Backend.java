@@ -1,4 +1,4 @@
-package me.egli.brewui.skija.backend;
+package me.egli.brewui.rendering.backend;
 
 import io.github.humbleui.skija.Canvas;
 

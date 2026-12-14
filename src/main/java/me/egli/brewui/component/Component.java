@@ -1,6 +1,6 @@
 package me.egli.brewui.component;
 
-import me.egli.brewui.skija.Painter;
+import me.egli.brewui.rendering.Painter;
 
 import java.util.ArrayList;
 import java.util.List;

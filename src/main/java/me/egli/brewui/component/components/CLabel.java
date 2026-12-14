@@ -4,7 +4,7 @@ import io.github.humbleui.skija.Font;
 import io.github.humbleui.skija.FontMetrics;
 import me.egli.brewui.component.Component;
 import me.egli.brewui.font.Fonts;
-import me.egli.brewui.skija.Painter;
+import me.egli.brewui.rendering.Painter;
 import me.egli.brewui.theme.Theme;
 import me.egli.brewui.theme.Themes;
 

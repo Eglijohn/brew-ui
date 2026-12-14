@@ -2,12 +2,12 @@ package me.egli.brewui.component.components;
 
 import me.egli.brewui.component.Component;
 import me.egli.brewui.font.Fonts;
-import me.egli.brewui.skija.Painter;
+import me.egli.brewui.rendering.Painter;
 import me.egli.brewui.theme.Theme;
 import me.egli.brewui.theme.Themes;
 import me.egli.brewui.util.Clipboard;
 import me.egli.brewui.util.color.Color;
-import org.lwjgl.glfw.GLFW;
+import me.egli.brewui.input.Keys;
 
 import java.util.function.Consumer;
 import java.util.function.Predicate;
@@ -164,13 +164,13 @@ public class CTextInput extends Component {
 
     @Override
     protected boolean onKey(int key, int action, int mods) {
-        if (action != GLFW.GLFW_PRESS && action != GLFW.GLFW_REPEAT) return true;
+        if (action != Keys.PRESS && action != Keys.REPEAT) return true;
         onKey.accept(new KeyEvent(key, action, mods, getText()));
-        boolean ctrl = (mods & (GLFW.GLFW_MOD_CONTROL | GLFW.GLFW_MOD_SUPER)) != 0;
-        boolean shift = (mods & GLFW.GLFW_MOD_SHIFT) != 0;
+        boolean ctrl = (mods & (Keys.MOD_CONTROL | Keys.MOD_SUPER)) != 0;
+        boolean shift = (mods & Keys.MOD_SHIFT) != 0;
 
         switch (key) {
-            case GLFW.GLFW_KEY_BACKSPACE -> {
+            case Keys.KEY_BACKSPACE -> {
                 if (hasSelection()) deleteSelection();
                 else if (ctrl) {
                     int s = prevWord(cursor);
@@ -181,7 +181,7 @@ public class CTextInput extends Component {
                     cursor = anchor = cursor - 1;
                 }
             }
-            case GLFW.GLFW_KEY_DELETE -> {
+            case Keys.KEY_DELETE -> {
                 if (hasSelection()) deleteSelection();
                 else if (ctrl) {
                     int e = nextWord(cursor);
@@ -190,32 +190,32 @@ public class CTextInput extends Component {
                     text = text.substring(0, cursor) + text.substring(cursor + 1);
                 }
             }
-            case GLFW.GLFW_KEY_LEFT -> {
+            case Keys.KEY_LEFT -> {
                 if (hasSelection() && !shift) moveCursor(selStart(), false);
                 else moveCursor(ctrl ? prevWord(cursor) : cursor - 1, shift);
             }
-            case GLFW.GLFW_KEY_RIGHT -> {
+            case Keys.KEY_RIGHT -> {
                 if (hasSelection() && !shift) moveCursor(selEnd(), false);
                 else moveCursor(ctrl ? nextWord(cursor) : cursor + 1, shift);
             }
-            case GLFW.GLFW_KEY_HOME -> moveCursor(0, shift);
-            case GLFW.GLFW_KEY_END -> moveCursor(text.length(), shift);
-            case GLFW.GLFW_KEY_A -> {
+            case Keys.KEY_HOME -> moveCursor(0, shift);
+            case Keys.KEY_END -> moveCursor(text.length(), shift);
+            case Keys.KEY_A -> {
                 if (ctrl) {
                     anchor = 0;
                     cursor = text.length();
                 }
             }
-            case GLFW.GLFW_KEY_C -> {
+            case Keys.KEY_C -> {
                 if (ctrl && hasSelection()) Clipboard.put(text.substring(selStart(), selEnd()));
             }
-            case GLFW.GLFW_KEY_X -> {
+            case Keys.KEY_X -> {
                 if (ctrl && hasSelection()) {
                     Clipboard.put(text.substring(selStart(), selEnd()));
                     deleteSelection();
                 }
             }
-            case GLFW.GLFW_KEY_V -> {
+            case Keys.KEY_V -> {
                 if (ctrl) {
                     String clip = Clipboard.get();
                     if (clip != null) insert(clip.replaceAll("[\\r\\n\\t]", " "));
