@@ -1,5 +1,5 @@
 # BrewUI
-
+[![](https://jitpack.io/v/Eglijohn/brew-ui.svg)](https://jitpack.io/#Eglijohn/brew-ui)  
 A Java UI library using [Skija](https://github.com/HumbleUI/Skija).
 
 ### Built with BrewUI:
