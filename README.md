@@ -9,7 +9,7 @@ A Java UI library using [Skija](https://github.com/HumbleUI/Skija).
 
 ### Requirements
 - Java 22+
-- Skija `0.143.18` for your platform on the runtime classpath, e.g. `io.github.humbleui:skija-windows-x64:0.143.18`
+- Skija `0.145.0` for your platform on the runtime classpath, e.g. `io.github.humbleui:skija-windows-x64:0.145.0`
   (also available as `skija-linux-x64`, `skija-macos-x64`, `skija-macos-arm64`, ...)
 
 ### Gradle
