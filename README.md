@@ -1,5 +1,6 @@
 # BrewUI
-[![](https://jitpack.io/v/Eglijohn/brew-ui.svg)](https://jitpack.io/#Eglijohn/brew-ui)  
+[![](https://jitpack.io/v/Eglijohn/brew-ui.svg)](https://jitpack.io/#Eglijohn/brew-ui)
+
 A Java UI library using [Skija](https://github.com/HumbleUI/Skija).
 
 ### Built with BrewUI:
@@ -18,9 +19,10 @@ repositories {
 }
 
 dependencies {
-    implementation "com.github.Eglijohn:brew-ui:v0.1.1"
+    implementation "com.github.Eglijohn:brew-ui:${version}"
 }
 ```
+Replace `${version}` with the version in the JitPack badge at the top of the README.
 
 ## Input
 `Keys` defines all the key, modifier, action and mouse-button constants BrewUI expects, which are the same as GLFW uses.
