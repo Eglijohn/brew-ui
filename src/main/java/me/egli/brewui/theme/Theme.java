@@ -15,6 +15,9 @@ public interface Theme {
     Color text();
     Color textDim();
     Color outline();
+    default Color secondary() {
+        return accent().getColor();
+    }
 
     float radius();
     default float smallRadius() {
