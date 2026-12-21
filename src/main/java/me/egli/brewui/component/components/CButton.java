@@ -4,7 +4,7 @@ import me.egli.brewui.component.Component;
 import me.egli.brewui.rendering.Painter;
 import me.egli.brewui.theme.Theme;
 import me.egli.brewui.theme.Themes;
-import me.egli.brewui.util.color.Color;
+import me.egli.brewui.util.Color;
 
 public class CButton extends Component {
     private String label;
@@ -32,7 +32,7 @@ public class CButton extends Component {
         Theme t = Themes.get();
         Color o = t.hoverOverlay();
         p.fillRounded(0, 0, getWidth(), getHeight(), t.smallRadius(), t.surface());
-        p.fillRounded(0, 0, getWidth(), getHeight(), t.smallRadius(), new Color(o.r, o.g, o.b, (int) (o.a * hoverAnim)));
+        p.fillRounded(0, 0, getWidth(), getHeight(), t.smallRadius(), new Color(o.r(), o.g(), o.b(), (int) (o.a() * hoverAnim)));
         p.fillRounded(0, 0, getWidth(), getHeight(), t.smallRadius(), new Color(0, 0, 0, (int) (60 * pressAnim)));
         p.outlineRounded(0, 0, getWidth(), getHeight(), t.outlineWidth(), t.smallRadius(), t.outline());
         p.drawCenteredString(t.font(), label, getWidth() / 2f, getHeight() / 2f, t.textSize(), t.text());

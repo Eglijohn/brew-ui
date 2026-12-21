@@ -3,7 +3,7 @@ package me.egli.brewui.rendering.material.materials;
 import io.github.humbleui.skija.*;
 import io.github.humbleui.types.RRect;
 import me.egli.brewui.rendering.material.Material;
-import me.egli.brewui.util.color.Color;
+import me.egli.brewui.util.Color;
 
 public record GlassMaterial(Color color, float px) implements Material {
     @Override

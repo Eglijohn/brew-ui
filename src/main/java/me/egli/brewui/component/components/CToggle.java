@@ -4,7 +4,7 @@ import me.egli.brewui.component.Component;
 import me.egli.brewui.rendering.Painter;
 import me.egli.brewui.theme.Theme;
 import me.egli.brewui.theme.Themes;
-import me.egli.brewui.util.color.Color;
+import me.egli.brewui.util.Color;
 
 import java.util.function.Consumer;
 
@@ -43,7 +43,7 @@ public class CToggle extends Component {
         Color o = t.hoverOverlay();
         int s = getWidth();
         p.fillRounded(0, 0, s, s, 2f, t.surface().getColor());
-        p.fillRounded(0, 0, s, s, 2f, new Color(o.r, o.g, o.b, (int) (o.a * hoverAnim)));
+        p.fillRounded(0, 0, s, s, 2f, new Color(o.r(), o.g(), o.b(), (int) (o.a() * hoverAnim)));
         if (value) p.fillRounded(3, 3, s - 3, s - 3, 1.5f, t.accent());
         p.outlineRounded(0, 0, s, s, t.outlineWidth(), 2f, t.outline());
     }

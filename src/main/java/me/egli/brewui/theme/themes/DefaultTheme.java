@@ -6,7 +6,7 @@ import me.egli.brewui.rendering.material.materials.GlassMaterial;
 import me.egli.brewui.rendering.material.materials.ShadowMaterial;
 import me.egli.brewui.rendering.material.materials.SolidMaterial;
 import me.egli.brewui.theme.Theme;
-import me.egli.brewui.util.color.Color;
+import me.egli.brewui.util.Color;
 
 public class DefaultTheme implements Theme {
     private static final Color BASE = new Color(30, 30, 46);
@@ -20,9 +20,9 @@ public class DefaultTheme implements Theme {
     private final Material accent = new SolidMaterial(MAUVE);
     private final Material surface = new LayeredMaterial(
             new ShadowMaterial(new Color(0, 0, 0, 120), 16f, 0f, 4f),
-            new GlassMaterial(new Color(SURFACE0.r, SURFACE0.g, SURFACE0.b, 140), 12f)
+            new GlassMaterial(new Color(SURFACE0.r(), SURFACE0.g(), SURFACE0.b(), 140), 12f)
     );
-    private final Color hoverOverlay = new Color(TEXT.r, TEXT.g, TEXT.b, 18);
+    private final Color hoverOverlay = new Color(TEXT.r(), TEXT.g(), TEXT.b(), 18);
 
     @Override public String name() { return "Default"; }
 

@@ -2,7 +2,7 @@ package me.egli.brewui.theme;
 
 import me.egli.brewui.font.Fonts;
 import me.egli.brewui.rendering.material.Material;
-import me.egli.brewui.util.color.Color;
+import me.egli.brewui.util.Color;
 
 public interface Theme {
     String name();

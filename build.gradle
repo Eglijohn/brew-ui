@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'me.egli.brewui'
-version = '0.2.2'
+version = '0.2.3'
 
 project.ext.skijaVersion = "0.145.0"
 

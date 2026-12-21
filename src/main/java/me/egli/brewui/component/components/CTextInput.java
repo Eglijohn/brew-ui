@@ -6,7 +6,7 @@ import me.egli.brewui.rendering.Painter;
 import me.egli.brewui.theme.Theme;
 import me.egli.brewui.theme.Themes;
 import me.egli.brewui.util.Clipboard;
-import me.egli.brewui.util.color.Color;
+import me.egli.brewui.util.Color;
 import me.egli.brewui.input.Keys;
 
 import java.util.function.Consumer;
@@ -105,7 +105,7 @@ public class CTextInput extends Component {
         int w = getWidth();
         int h = getHeight();
         p.fillRounded(0, 0, w, h, t.smallRadius(), t.surface());
-        p.fillRounded(0, 0, w, h, t.smallRadius(), new Color(o.r, o.g, o.b, (int) (o.a * hoverAnim)));
+        p.fillRounded(0, 0, w, h, t.smallRadius(), new Color(o.r(), o.g(), o.b(), (int) (o.a() * hoverAnim)));
         p.outlineRounded(0, 0, w, h, t.outlineWidth(), t.smallRadius(), isFocused() ? t.accent().getColor() : t.outline());
 
         float ts = t.textSize();
@@ -131,7 +131,7 @@ public class CTextInput extends Component {
             Color a = t.accent().getColor();
             int sx = PAD + (int) (p.textWidth(t.font(), text.substring(0, selStart()), ts) - scrollX);
             int ex = PAD + (int) (p.textWidth(t.font(), text.substring(0, selEnd()), ts) - scrollX);
-            p.fill(sx, (int) ty, ex, (int) (ty + th), new Color(a.r, a.g, a.b, 90));
+            p.fill(sx, (int) ty, ex, (int) (ty + th), new Color(a.r(), a.g(), a.b(), 90));
         }
 
         p.drawString(t.font(), text, PAD - scrollX, ty, ts, t.text());

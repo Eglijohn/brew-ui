@@ -4,7 +4,7 @@ import io.github.humbleui.skija.Canvas;
 import io.github.humbleui.skija.Paint;
 import io.github.humbleui.types.RRect;
 import me.egli.brewui.rendering.material.Material;
-import me.egli.brewui.util.color.Color;
+import me.egli.brewui.util.Color;
 
 public record SolidMaterial(Color color) implements Material {
     @Override

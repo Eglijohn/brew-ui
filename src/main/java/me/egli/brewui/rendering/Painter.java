@@ -6,7 +6,7 @@ import io.github.humbleui.types.Rect;
 import me.egli.brewui.font.Fonts;
 import me.egli.brewui.rendering.material.Material;
 import me.egli.brewui.rendering.material.materials.SolidMaterial;
-import me.egli.brewui.util.color.Color;
+import me.egli.brewui.util.Color;
 
 import java.util.ArrayList;
 import java.util.List;
