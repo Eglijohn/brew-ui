@@ -22,11 +22,12 @@ public class CTextArea extends Component {
     private String text = "";
     private String placeholder = "";
     private int cursor, anchor;
-    private float scrollY, blink, hoverAnim;
+    private float blink, hoverAnim;
     private float preferredX = -1;
     private boolean followCaret;
     private final int maxLength;
     private final Consumer<String> onChange;
+    private final CScrollbar scrollbar = new CScrollbar(this);
 
     private List<Line> lines = List.of();
     private String wrappedText;
@@ -39,6 +40,7 @@ public class CTextArea extends Component {
         super(x, y, w, h);
         this.maxLength = maxLength;
         this.onChange = onChange;
+        add(scrollbar);
     }
 
     public CTextArea(int x, int y, int w, int h) {
@@ -138,7 +140,7 @@ public class CTextArea extends Component {
     }
 
     private int indexAt(int mx, int my) {
-        int line = Math.clamp((int) ((my - PAD + scrollY) / lineHeight()), 0, lines().size() - 1);
+        int line = Math.clamp((int) ((my - PAD + scrollbar.getScroll()) / lineHeight()), 0, lines().size() - 1);
         return indexInLine(line, mx - PAD);
     }
 
@@ -203,16 +205,17 @@ public class CTextArea extends Component {
     public void update(float dt) {
         super.update(dt);
         blink += dt;
-        hoverAnim += ((isHovered() ? 1f : 0f) - hoverAnim) * (1f - (float) Math.exp(-Themes.get().hoverSpeed() * dt));
+        hoverAnim += ((isHovered() || scrollbar.isHovered() ? 1f : 0f) - hoverAnim) * (1f - (float) Math.exp(-Themes.get().hoverSpeed() * dt));
         if (followCaret) {
             float lh = lineHeight();
             float caretY = lineOf(cursor) * lh;
             float innerH = getHeight() - PAD * 2;
-            if (caretY - scrollY < 0) scrollY = caretY;
-            if (caretY + lh - scrollY > innerH) scrollY = caretY + lh - innerH;
+            if (caretY - scrollbar.getScroll() < 0) scrollbar.setScroll(caretY);
+            if (caretY + lh - scrollbar.getScroll() > innerH) scrollbar.setScroll(caretY + lh - innerH);
             followCaret = false;
         }
-        scrollY = Math.clamp(scrollY, 0f, maxScroll());
+        int view = getHeight() - PAD;
+        scrollbar.layout(getWidth(), PAD / 2, view, view + (int) Math.ceil(maxScroll()));
     }
 
     @Override
@@ -238,6 +241,7 @@ public class CTextArea extends Component {
             p.drawString(font, placeholder, PAD, PAD, ts, t.textDim());
         }
 
+        float scrollY = scrollbar.getScroll();
         int first = Math.max(0, (int) (scrollY / lh));
         int last = Math.min(ls.size() - 1, (int) ((scrollY + h) / lh));
         Color a = t.accent().getColor();
@@ -265,14 +269,13 @@ public class CTextArea extends Component {
             p.fill((int) cx, (int) cy, (int) cx + 1, (int) (cy + th), t.text());
         }
         p.restore();
+    }
 
-        float max = maxScroll();
-        if (max > 0) {
-            float viewH = h - PAD;
-            float barH = Math.max(12f, viewH * viewH / (viewH + max));
-            float barY = PAD / 2f + (viewH - barH) * (scrollY / max);
-            p.fillRounded(w - 4, (int) barY, w - 2, (int) (barY + barH), 1f, t.outline());
-        }
+    @Override
+    public boolean handleClick(int mx, int my, int button) {
+        boolean handled = super.handleClick(mx, my, button);
+        if (scrollbar.isCaptured()) focus();
+        return handled;
     }
 
     @Override
@@ -295,7 +298,7 @@ public class CTextArea extends Component {
     @Override
     protected boolean onScroll(int mx, int my, double dx, double dy) {
         if (maxScroll() <= 0) return false;
-        scrollY = Math.clamp(scrollY - (float) dy * lineHeight(), 0f, maxScroll());
+        scrollbar.wheel(dy);
         return true;
     }
 
